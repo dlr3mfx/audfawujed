@@ -2,20 +2,337 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ÉLÉGANCE — Мир ароматов</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLÉGANCE — Мир ароматов</title>
 
-    <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23211b18'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' text-anchor='middle' fill='%23c9a879'%3E%C3%89%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23211b18'/%3E%3Ctext x='50' y='72' font-size='68' text-anchor='middle' fill='%23c9a879'%3E%C3%89%3C/text%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f8f5f0;
+    color: #29231e;
+}
+
+/* HEADER */
+
+header {
+    background: #211b18;
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    letter-spacing: 5px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #c9a879;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 550px;
+    background:
+    linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    background: #c9a879;
+    color: #211b18;
+    padding: 15px 35px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* CATALOG */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.product {
+    background: white;
+    text-align: center;
+    padding-bottom: 25px;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+}
+
+.product img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-size: 22px;
+    margin: 20px 0 10px;
+}
+
+.product p {
+    color: #98764c;
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #eae2d7;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+/* CONTACTS */
+
+.contacts {
+    text-align: center;
+}
+
+.contacts p {
+    margin: 15px;
+    font-size: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #211b18;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* WELCOME MODAL */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 12, 10, 0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 99999;
+    opacity: 1;
+    visibility: visible;
+    transition: .4s;
+}
+
+.welcome-modal {
+    position: relative;
+    background: #211b18;
+    color: white;
+    width: 100%;
+    max-width: 550px;
+    padding: 65px 40px;
+    text-align: center;
+    border: 1px solid #c9a879;
+    box-shadow: 0 20px 70px rgba(0,0,0,.6);
+    animation: appear .8s ease;
+}
+
+.modal-logo {
+    font-size: 32px;
+    letter-spacing: 7px;
+    color: #c9a879;
+    margin-bottom: 25px;
+}
+
+.gold-line {
+    width: 75px;
+    height: 2px;
+    background: #c9a879;
+    margin: 0 auto 25px;
+}
+
+.modal-subtitle {
+    color: #c9a879;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.welcome-modal h1 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.modal-text {
+    color: #d4c9bd;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.modal-btn {
+    padding: 16px 35px;
+    letter-spacing: 1px;
+}
+
+.modal-footer {
+    margin-top: 40px;
+    color: #a58b68;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #c9a879;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: white;
+}
+
+.modal-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .welcome-modal {
+        padding: 55px 22px;
+    }
+
+    .welcome-modal h1 {
+        font-size: 30px;
+    }
+
+    .modal-logo {
+        font-size: 25px;
+    }
+
+    .modal-text {
+        font-size: 14px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- МОДАЛЬНОЕ ОКНО -->
+<!-- WELCOME WINDOW -->
+
 <div class="modal-overlay" id="welcomeModal">
+
     <div class="welcome-modal">
 
         <button class="close-modal" onclick="closeModal()">×</button>
@@ -24,15 +341,17 @@
 
         <div class="gold-line"></div>
 
-        <p class="modal-subtitle">МИР ИЗЫСКАННЫХ АРОМАТОВ</p>
+        <p class="modal-subtitle">
+            МИР ИЗЫСКАННЫХ АРОМАТОВ
+        </p>
 
         <h1>Добро пожаловать!</h1>
 
         <p class="modal-text">
-            Откройте для себя мир роскоши,
-            красоты и неповторимых ароматов.
-            Найдите парфюм, который подчеркнёт
-            вашу индивидуальность.
+            Мы рады видеть вас в мире ÉLÉGANCE.
+            Откройте для себя коллекцию роскошных ароматов,
+            которые подчеркнут вашу индивидуальность
+            и подарят незабываемые эмоции.
         </p>
 
         <button class="btn modal-btn" onclick="closeModal()">
@@ -46,6 +365,7 @@
     </div>
 </div>
 
+<!-- HEADER -->
 
 <header>
     <div class="logo">ÉLÉGANCE</div>
@@ -58,9 +378,11 @@
     </nav>
 </header>
 
+<!-- HERO -->
 
 <div class="hero" id="home">
     <div class="hero-content">
+
         <h1>Искусство быть неповторимой</h1>
 
         <p>
@@ -68,12 +390,17 @@
             Найдите парфюм, который расскажет вашу историю.
         </p>
 
-        <a href="#catalog" class="btn">Смотреть каталог</a>
+        <a href="#catalog" class="btn">
+            Смотреть каталог
+        </a>
+
     </div>
 </div>
 
+<!-- CATALOG -->
 
 <section id="catalog">
+
     <h2 class="section-title">Наши ароматы</h2>
 
     <div class="products">
@@ -109,8 +436,10 @@
     </div>
 </section>
 
+<!-- ABOUT -->
 
 <section class="about" id="about">
+
     <h2 class="section-title">О нашем бренде</h2>
 
     <p>
@@ -119,55 +448,57 @@
         Мы верим, что каждый аромат способен
         подчеркнуть характер и создать незабываемое впечатление.
     </p>
+
 </section>
 
+<!-- CONTACTS -->
 
 <section class="contacts" id="contacts">
+
     <h2 class="section-title">Свяжитесь с нами</h2>
 
     <p>Instagram: @elegance.perfume</p>
     <p>Телефон: +380 00 000 00 00</p>
     <p>Город: Одесса, Украина</p>
+
 </section>
 
+<!-- FOOTER -->
 
 <footer>
     <p>© 2026 ÉLÉGANCE. Все права защищены.</p>
 </footer>
 
+<!-- JAVASCRIPT -->
 
 <script>
 
-// Закрытие приветственного окна
 function closeModal() {
     const modal = document.getElementById("welcomeModal");
 
     modal.classList.add("modal-hidden");
 
-    setTimeout(() => {
+    setTimeout(function() {
         modal.style.display = "none";
     }, 400);
 }
 
-// Закрытие при нажатии на фон
 document.getElementById("welcomeModal").addEventListener("click", function(event) {
     if (event.target === this) {
         closeModal();
     }
 });
 
-// Покупка товара
-function buy(product) {
-    alert("Вы выбрали аромат: " + product +
-    ". Для оформления заказа свяжитесь с нами!");
-}
-
-// Закрытие клавишей Escape
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         closeModal();
     }
 });
+
+function buy(product) {
+    alert("Вы выбрали аромат: " + product +
+    ". Для оформления заказа свяжитесь с нами!");
+}
 
 </script>
 
