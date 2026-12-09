@@ -11,6 +11,8 @@ body {
     color: #29231e;
 }
 
+/* ШАПКА */
+
 header {
     background: #211b18;
     color: white;
@@ -35,6 +37,8 @@ nav a {
 nav a:hover {
     color: #c9a879;
 }
+
+/* ГЛАВНЫЙ ЭКРАН */
 
 .hero {
     min-height: 550px;
@@ -64,6 +68,8 @@ nav a:hover {
     margin-bottom: 30px;
 }
 
+/* КНОПКИ */
+
 .btn {
     display: inline-block;
     background: #c9a879;
@@ -79,6 +85,8 @@ nav a:hover {
 .btn:hover {
     background: white;
 }
+
+/* КАТАЛОГ */
 
 section {
     padding: 75px 8%;
@@ -124,6 +132,8 @@ section {
     font-size: 19px;
 }
 
+/* О БРЕНДЕ */
+
 .about {
     background: #eae2d7;
     text-align: center;
@@ -136,6 +146,8 @@ section {
     font-size: 18px;
 }
 
+/* КОНТАКТЫ */
+
 .contacts {
     text-align: center;
 }
@@ -145,6 +157,8 @@ section {
     font-size: 18px;
 }
 
+/* ПОДВАЛ */
+
 footer {
     background: #211b18;
     color: white;
@@ -152,7 +166,172 @@ footer {
     padding: 25px;
 }
 
+
+/* =================================
+   ПРИВЕТСТВЕННОЕ МОДАЛЬНОЕ ОКНО
+================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 12, 10, 0.85);
+    backdrop-filter: blur(7px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    padding: 20px;
+
+    animation: overlayAppear 0.7s ease;
+}
+
+.welcome-modal {
+    position: relative;
+    background: #211b18;
+    color: white;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 65px 45px;
+    text-align: center;
+
+    border: 1px solid #c9a879;
+
+    box-shadow: 0 20px 70px rgba(0,0,0,0.5);
+
+    animation: modalAppear 0.8s ease;
+}
+
+/* ЛОГОТИП */
+
+.modal-logo {
+    font-size: 30px;
+    letter-spacing: 7px;
+    color: #c9a879;
+    margin-bottom: 25px;
+}
+
+/* ЗОЛОТАЯ ЛИНИЯ */
+
+.gold-line {
+    width: 75px;
+    height: 2px;
+    background: #c9a879;
+    margin: 0 auto 25px;
+}
+
+/* ПОДЗАГОЛОВОК */
+
+.modal-subtitle {
+    color: #c9a879;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+/* ЗАГОЛОВОК */
+
+.welcome-modal h1 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+/* ТЕКСТ */
+
+.modal-text {
+    color: #d4c9bd;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 390px;
+    margin: 0 auto 35px;
+}
+
+/* КНОПКА */
+
+.modal-btn {
+    padding: 16px 35px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.modal-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* НИЖНЯЯ НАДПИСЬ */
+
+.modal-footer {
+    margin-top: 40px;
+    color: #a58b68;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* КНОПКА ЗАКРЫТИЯ */
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    background: none;
+    border: none;
+
+    color: #c9a879;
+    font-size: 32px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* СКРЫТИЕ ОКНА */
+
+.modal-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* АНИМАЦИИ */
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes overlayAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* АДАПТАЦИЯ ПОД ТЕЛЕФОН */
+
 @media(max-width: 600px) {
+
     header {
         flex-direction: column;
         gap: 20px;
@@ -169,5 +348,25 @@ footer {
 
     .hero {
         min-height: 450px;
+    }
+
+    .welcome-modal {
+        padding: 55px 25px;
+    }
+
+    .welcome-modal h1 {
+        font-size: 30px;
+    }
+
+    .modal-logo {
+        font-size: 25px;
+    }
+
+    .modal-text {
+        font-size: 14px;
+    }
+
+    .modal-btn {
+        padding: 14px 22px;
     }
 }
