@@ -14,6 +14,39 @@
 
 <body>
 
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="welcomeModal">
+    <div class="welcome-modal">
+
+        <button class="close-modal" onclick="closeModal()">×</button>
+
+        <div class="modal-logo">ÉLÉGANCE</div>
+
+        <div class="gold-line"></div>
+
+        <p class="modal-subtitle">МИР ИЗЫСКАННЫХ АРОМАТОВ</p>
+
+        <h1>Добро пожаловать!</h1>
+
+        <p class="modal-text">
+            Откройте для себя мир роскоши,
+            красоты и неповторимых ароматов.
+            Найдите парфюм, который подчеркнёт
+            вашу индивидуальность.
+        </p>
+
+        <button class="btn modal-btn" onclick="closeModal()">
+            Перейти к покупкам
+        </button>
+
+        <div class="modal-footer">
+            ИСКУССТВО БЫТЬ НЕПОВТОРИМОЙ
+        </div>
+
+    </div>
+</div>
+
+
 <header>
     <div class="logo">ÉLÉGANCE</div>
 
@@ -24,6 +57,7 @@
         <a href="#contacts">Контакты</a>
     </nav>
 </header>
+
 
 <div class="hero" id="home">
     <div class="hero-content">
@@ -37,6 +71,7 @@
         <a href="#catalog" class="btn">Смотреть каталог</a>
     </div>
 </div>
+
 
 <section id="catalog">
     <h2 class="section-title">Наши ароматы</h2>
@@ -74,6 +109,7 @@
     </div>
 </section>
 
+
 <section class="about" id="about">
     <h2 class="section-title">О нашем бренде</h2>
 
@@ -85,6 +121,7 @@
     </p>
 </section>
 
+
 <section class="contacts" id="contacts">
     <h2 class="section-title">Свяжитесь с нами</h2>
 
@@ -93,15 +130,45 @@
     <p>Город: Одесса, Украина</p>
 </section>
 
+
 <footer>
     <p>© 2026 ÉLÉGANCE. Все права защищены.</p>
 </footer>
 
+
 <script>
+
+// Закрытие приветственного окна
+function closeModal() {
+    const modal = document.getElementById("welcomeModal");
+
+    modal.classList.add("modal-hidden");
+
+    setTimeout(() => {
+        modal.style.display = "none";
+    }, 400);
+}
+
+// Закрытие при нажатии на фон
+document.getElementById("welcomeModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+
+// Покупка товара
 function buy(product) {
     alert("Вы выбрали аромат: " + product +
     ". Для оформления заказа свяжитесь с нами!");
 }
+
+// Закрытие клавишей Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
 </script>
 
 </body>
