@@ -43,7 +43,7 @@ nav a:hover {
 .hero {
     min-height: 550px;
     background:
-    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
     url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600');
     background-size: cover;
     background-position: center;
@@ -132,7 +132,7 @@ section {
     font-size: 19px;
 }
 
-/* О БРЕНДЕ */
+/* О НАС */
 
 .about {
     background: #eae2d7;
@@ -166,57 +166,44 @@ footer {
     padding: 25px;
 }
 
-
-/* =================================
-   ПРИВЕТСТВЕННОЕ МОДАЛЬНОЕ ОКНО
-================================= */
+/* МОДАЛЬНОЕ ОКНО */
 
 .modal-overlay {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(15, 12, 10, 0.85);
-    backdrop-filter: blur(7px);
-
+    background: rgba(15, 12, 10, 0.88);
+    backdrop-filter: blur(8px);
     display: flex;
     justify-content: center;
     align-items: center;
-
-    z-index: 9999;
     padding: 20px;
-
-    animation: overlayAppear 0.7s ease;
+    z-index: 99999;
+    opacity: 1;
+    visibility: visible;
+    transition: .4s;
 }
 
 .welcome-modal {
     position: relative;
     background: #211b18;
     color: white;
-
     width: 100%;
     max-width: 550px;
-
-    padding: 65px 45px;
+    padding: 65px 40px;
     text-align: center;
-
     border: 1px solid #c9a879;
-
-    box-shadow: 0 20px 70px rgba(0,0,0,0.5);
-
-    animation: modalAppear 0.8s ease;
+    box-shadow: 0 20px 70px rgba(0,0,0,.6);
+    animation: appear .8s ease;
 }
 
-/* ЛОГОТИП */
-
 .modal-logo {
-    font-size: 30px;
+    font-size: 32px;
     letter-spacing: 7px;
     color: #c9a879;
     margin-bottom: 25px;
 }
-
-/* ЗОЛОТАЯ ЛИНИЯ */
 
 .gold-line {
     width: 75px;
@@ -225,16 +212,12 @@ footer {
     margin: 0 auto 25px;
 }
 
-/* ПОДЗАГОЛОВОК */
-
 .modal-subtitle {
     color: #c9a879;
     font-size: 11px;
     letter-spacing: 4px;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
-
-/* ЗАГОЛОВОК */
 
 .welcome-modal h1 {
     font-size: 38px;
@@ -242,30 +225,17 @@ footer {
     margin-bottom: 25px;
 }
 
-/* ТЕКСТ */
-
 .modal-text {
     color: #d4c9bd;
     font-size: 16px;
     line-height: 1.8;
-    max-width: 390px;
-    margin: 0 auto 35px;
+    margin-bottom: 35px;
 }
-
-/* КНОПКА */
 
 .modal-btn {
     padding: 16px 35px;
     letter-spacing: 1px;
-    transition: 0.3s;
 }
-
-.modal-btn:hover {
-    background: white;
-    transform: translateY(-3px);
-}
-
-/* НИЖНЯЯ НАДПИСЬ */
 
 .modal-footer {
     margin-top: 40px;
@@ -274,42 +244,33 @@ footer {
     letter-spacing: 3px;
 }
 
-/* КНОПКА ЗАКРЫТИЯ */
-
 .close-modal {
     position: absolute;
-    top: 15px;
+    top: 12px;
     right: 20px;
-
     background: none;
     border: none;
-
     color: #c9a879;
     font-size: 32px;
     cursor: pointer;
-
-    transition: 0.3s;
 }
 
 .close-modal:hover {
     color: white;
-    transform: rotate(90deg);
 }
-
-/* СКРЫТИЕ ОКНА */
 
 .modal-hidden {
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
+    pointer-events: none;
 }
 
-/* АНИМАЦИИ */
+/* АНИМАЦИЯ */
 
-@keyframes modalAppear {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(40px) scale(0.95);
+        transform: translateY(35px) scale(.95);
     }
 
     to {
@@ -318,20 +279,9 @@ footer {
     }
 }
 
-@keyframes overlayAppear {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* АДАПТАЦИЯ ПОД ТЕЛЕФОН */
+/* АДАПТАЦИЯ */
 
 @media(max-width: 600px) {
-
     header {
         flex-direction: column;
         gap: 20px;
@@ -342,16 +292,16 @@ footer {
         font-size: 13px;
     }
 
-    .hero h1 {
-        font-size: 40px;
-    }
-
     .hero {
         min-height: 450px;
     }
 
+    .hero h1 {
+        font-size: 40px;
+    }
+
     .welcome-modal {
-        padding: 55px 25px;
+        padding: 55px 22px;
     }
 
     .welcome-modal h1 {
@@ -364,9 +314,5 @@ footer {
 
     .modal-text {
         font-size: 14px;
-    }
-
-    .modal-btn {
-        padding: 14px 22px;
     }
 }
